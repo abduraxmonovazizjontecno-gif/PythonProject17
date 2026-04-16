@@ -1,0 +1,25 @@
+version: "3.8"
+
+services:
+  test:
+    build: .
+    image: menu_bot:alpine
+    container_name: menu_con
+    restart: always
+    command: "python3 main.py"
+
+
+  pg:
+    image: postgres:alpine
+    container_name: menu_db
+    restart: always
+    environment:
+      POSTGRES_PASSWORD : 1
+    ports:
+      - "5435:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+volumes:
+  pg_data:
+
